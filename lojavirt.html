@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Loja Virtual - CRUD</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        h2 { margin-top: 0; }
+        label { display: block; margin-top: 8px; }
+        input, select, button { margin-top: 4px; padding: 6px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+
+    <h1>Gestão do Sistema da Loja Virtual</h1>
+
+    <section>
+        <h2>1. Cadastro de Usuário</h2>
+        <form id="formUsuario">
+            <label>Nome do Usuário: <input type="text" required></label>
+            <label>Email: <input type="email" required></label>
+            <label>Senha: <input type="password" required></label>
+            <button type="submit">Cadastrar Usuário</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>2. Cadastro de Cliente</h2>
+        <form id="formCliente">
+            <label>Nome Completo: <input type="text" required></label>
+            <label>CPF: <input type="text" required></label>
+            <label>Telefone: <input type="tel" required></label>
+            <button type="submit">Cadastrar Cliente</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>3. Cadastro de Categoria</h2>
+        <form id="formCategoria">
+            <label>Nome da Categoria: <input type="text" required></label>
+            <label>Descrição: <input type="text"></label>
+            <button type="submit">Cadastrar Categoria</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>4. Cadastro de Produto</h2>
+        <form id="formProduto">
+            <label>Nome do Produto: <input type="text" required></label>
+            <label>Preço (R$): <input type="number" step="0.01" required></label>
+            <label>Categoria: 
+                <select required>
+                    <option value="">Selecione...</option>
+                    <option value="1">Eletrônicos</option>
+                    <option value="2">Roupas</option>
+                </select>
+            </label>
+            <button type="submit">Cadastrar Produto</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>5. Realizar Pedido (Relação N..N: Pedidos x Produtos)</h2>
+        <form id="formPedido">
+            <label>Cliente ID: <input type="number" id="clienteId" value="1" required readonly></label>
+            <label>Data do Pedido: <input type="date" id="dataPedido" required></label>
+            
+            <hr>
+            <h3>Adicionar Itens ao Pedido</h3>
+            <label>Selecione o Produto: 
+                <select id="selectProduto">
+                    <option value="Notebook" data-preco="3500.00">Notebook - R$ 3500,00</option>
+                    <option value="Mouse" data-preco="80.00">Mouse - R$ 80,00</option>
+                    <option value="Teclado" data-preco="150.00">Teclado - R$ 150,00</option>
+                </select>
+            </label>
+            <label>Quantidade: <input type="number" id="qtdProduto" min="1" value="1"></label>
+            <button type="button" id="btnAdicionarItem">Adicionar Item ao Pedido</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Qtd</th>
+                        <th>Preço Unitário</th>
+                        <th>Subtotal</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaItens">
+                    </tbody>
+            </table>
+
+            <h3>Total do Pedido: R$ <span id="valorTotal">0.00</span></h3>
+            <button type="submit">Finalizar Pedido</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
